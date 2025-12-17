@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetHome | Ваш идеальный домашний питомец</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-accent {
+            background: var(--accent-color);
+        }
+
+        .btn-accent:hover {
+            background: #c0392b;
+        }
+
+        .btn-light {
+            background: var(--light-color);
+            color: var(--dark-color);
+        }
+
+        .btn-light:hover {
+            background: #bdc3c7;
+        }
+
+        .btn-back {
+            background: var(--primary-color);
+            margin-bottom: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .page-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .page-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .detail-page {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            z-index: 1002;
+            display: none;
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .detail-page.active {
+            display: block;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .page-content {
+            padding: 40px;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        .page-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1003;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .page-close:hover {
+            background: #c0392b;
+            transform: rotate(90deg);
+        }
+
+        .error-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .error-page.active {
+            display: block;
+        }
+
+        .error-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .error-number {
+            font-size: 8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .error-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .error-text {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .error-image {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-image i {
+            font-size: 10rem;
+            color: var(--secondary-color);
+            opacity: 0.7;
+        }
+
+        .error-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a2530 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo-text span {
+            color: var(--secondary-color);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .user-nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .user-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .user-icon:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .pets {
+            padding: 80px 0;
+            background: #f5f7fa;
+        }
+
+        .pets-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        .pets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .pet-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .pet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .pet-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .pet-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .pet-card:hover .pet-image img {
+            transform: scale(1.1);
+        }
+
+        .pet-info {
+            padding: 25px;
+        }
+
+        .pet-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .pet-info p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .pet-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .pet-tag {
+            background: var(--light-color);
+            color: var(--dark-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .pet-detail-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .pet-detail-image {
+            flex: 0 0 300px;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .pet-detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .pet-detail-title {
+            flex: 1;
+        }
+
+        .pet-detail-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .pet-detail-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .pet-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+        }
+
+        .pet-meta-item i {
+            color: var(--secondary-color);
+        }
+
+        .pet-detail-content {
+            margin-bottom: 40px;
+        }
+
+        .detail-section {
+            margin-bottom: 35px;
+        }
+
+        .detail-section h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .detail-section p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .detail-list {
+            list-style: none;
+            margin-left: 20px;
+        }
+
+        .detail-list li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .detail-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .characteristics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .characteristic-item {
+            background: var(--light-color);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .characteristic-item .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .characteristic-item .label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .process {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .process-steps:before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: var(--light-color);
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            width: 22%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .testimonials {
+            padding: 80px 0;
+            background: #f5f7fa;
+        }
+
+        .testimonials-slider {
+            max-width: 800px;
+            margin: 50px auto 0;
+            position: relative;
+        }
+
+        .testimonial {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a2530 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        footer {
+            background: #1a2530;
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2c3e50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #2c3e50;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 992px) {
+            .nav-links, .user-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .step {
+                width: 48%;
+                margin-bottom: 40px;
+            }
+            
+            .process-steps:before {
+                display: none;
+            }
+            
+            .pet-detail-header {
+                flex-direction: column;
+            }
+            
+            .pet-detail-image {
+                flex: 0 0 250px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .step {
+                width: 100%;
+            }
+            
+            .features-grid, .pets-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-content {
+                padding: 20px;
+            }
+            
+            .pet-detail-title h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-page" id="errorPage">
+        <div class="container">
+            <div class="error-content">
+                <div class="error-number">404</div>
+                <div class="error-image">
+                    <i class="fas fa-paw"></i>
+                </div>
+                <h2 class="error-title">Питомец не найден!</h2>
+                <p class="error-text">Кажется, вы забрели не туда. Страница, которую вы ищете, переместилась или больше не существует. Давайте вернемся к нашим милым питомцам!</p>
+                <div class="error-buttons">
+                    <button class="btn btn-accent" id="errorHomeBtn">На главную</button>
+                    <button class="btn btn-light" id="errorBackBtn">Назад</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-overlay" id="pageOverlay"></div>
+
+    <div class="detail-page" id="detailPage">
+        <div class="page-close" id="closePage">
+            <i class="fas fa-times"></i>
+        </div>
+        <div class="page-content" id="pageContent">
+        </div>
+    </div>
+
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo" id="homeLink">
+                <div class="logo-icon">
+                    <i class="fas fa-paw"></i>
+                </div>
+                <div class="logo-text">Pet<span>Home</span></div>
+            </a>
+            
+            <nav>
+                <div class="nav-links">
+                    <a href="#home">Главная</a>
+                    <a href="#pets">Питомцы</a>
+                    <a href="#process">Как это работает</a>
+                    <a href="#testimonials">Отзывы</a>
+                    <a href="#about">О нас</a>
+                </div>
+                
+                <div class="user-nav">
+                    <div class="user-icon" title="Emily">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-icon" title="Yasha">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="user-icon" title="Masha">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                </div>
+                
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <h1>Найдите своего идеального домашнего питомца</h1>
+                <p>Помогаем подобрать животное, которое идеально подходит вашему образу жизни и характеру. От верных собак до независимых кошек и экзотических питомцев.</p>
+                
+                <div class="hero-btns">
+                    <a href="#pets" class="btn btn-accent">Выбрать питомца</a>
+                    <a href="#process" class="btn btn-light">Как это работает</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Почему выбирают нас</h2>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Забота о животных</h3>
+                        <p>Все наши питомцы здоровы, привиты и получают регулярный ветеринарный уход.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Пожизненная поддержка</h3>
+                        <p>Мы помогаем на всех этапах: от выбора до адаптации и дальнейшего ухода.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3>Индивидуальный подбор</h3>
+                        <p>Учитываем ваш образ жизни, характер и предпочтения для идеального совпадения.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pets" id="pets">
+            <div class="container">
+                <h2 class="section-title">Наши питомцы</h2>
+                
+                <div class="pets-filter">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="dog">Собаки</button>
+                    <button class="filter-btn" data-filter="cat">Кошки</button>
+                    <button class="filter-btn" data-filter="small">Мелкие животные</button>
+                    <button class="filter-btn" data-filter="bird">Птицы</button>
+                </div>
+                
+                <div class="pets-grid">
+                    <div class="pet-card" data-category="dog" data-pet="dog">
+                        <div class="pet-image">
+                            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1262&q=80" alt="Собака">
+                        </div>
+                        <div class="pet-info">
+                            <h3>Собаки</h3>
+                            <p>Верные компаньоны, отличные защитники и лучшие друзья для активных людей и семей с детьми.</p>
+                            <div class="pet-tags">
+                                <span class="pet-tag">Верный</span>
+                                <span class="pet-tag">Активный</span>
+                                <span class="pet-tag">Социальный</span>
+                            </div>
+                            <button class="btn btn-learn-more" data-pet="dog">Узнать больше</button>
+                        </div>
+                    </div>
+                    
+                    <div class="pet-card" data-category="cat" data-pet="cat">
+                        <div class="pet-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFz5fYgrepcP696Zm4ZtlldGLC6hEr83HUhDcUWJoyK2l-Rqp2YrkMskunDA_R5Hy-722xpQrOgG2-ZhAuOhuQ1aBRtwaf4jp3tfRNlNQKmg&s=10" alt="Кошка">
+                        </div>
+                        <div class="pet-info">
+                            <h3>Кошки</h3>
+                            <p>Независимые и грациозные, идеально подходят для тех, кто ценит личное пространство и уют.</p>
+                            <div class="pet-tags">
+                                <span class="pet-tag">Независимый</span>
+                                <span class="pet-tag">Чистоплотный</span>
+                                <span class="pet-tag">Спокойный</span>
+                            </div>
+                            <button class="btn btn-learn-more" data-pet="cat">Узнать больше</button>
+                        </div>
+                    </div>
+                    
+                    <div class="pet-card" data-category="small" data-pet="hamster">
+                        <div class="pet-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDCJRWVpacigRTXzB5m4UhK_QqspDQUXDouk3OlRSxBMFp1jWcBVBMfTlI3_3Z59PIuUiCvdQAJZO2jsNvejz3eIpMI210DqxL2njkOqD3ag&s=10" alt="Хомяк">
+                        </div>
+                        <div class="pet-info">
+                            <h3>Хомяки</h3>
+                            <p>Маленькие, забавные и неприхотливые питомцы, идеальны для детей и начинающих владельцев.</p>
+                            <div class="pet-tags">
+                                <span class="pet-tag">Маленький</span>
+                                <span class="pet-tag">Ночной</span>
+                                <span class="pet-tag">Неприхотливый</span>
+                            </div>
+                            <button class="btn btn-learn-more" data-pet="hamster">Узнать больше</button>
+                        </div>
+                    </div>
+                    
+                    <div class="pet-card" data-category="bird" data-pet="parrot">
+                        <div class="pet-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfwcoqtOaMSfyDkY1yDeXZzKdaSU2EJ5rcXN_I6BNY9XqMQmvDlJFnnNQUcaEUs1Z05YbJaYuqlNnwP0fEvmC7_vQDD3NB56TRFW8duZbG7g&s=10" alt="Попугай">
+                        </div>
+                        <div class="pet-info">
+                            <h3>Попугаи</h3>
+                            <p>Яркие, умные и общительные птицы, способные стать настоящими членами семьи.</p>
+                            <div class="pet-tags">
+                                <span class="pet-tag">Умный</span>
+                                <span class="pet-tag">Общительный</span>
+                                <span class="pet-tag">Яркий</span>
+                            </div>
+                            <button class="btn btn-learn-more" data-pet="parrot">Узнать больше</button>
+                        </div>
+                    </div>
+                    
+                    <div class="pet-card" data-category="small" data-pet="fish">
+                        <div class="pet-image">
+                            <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Рыбки">
+                        </div>
+                        <div class="pet-info">
+                            <h3>Рыбки</h3>
+                            <p>Спокойные и медитативные питомцы, создающие умиротворяющую атмосферу в доме.</p>
+                            <div class="pet-tags">
+                                <span class="pet-tag">Спокойный</span>
+                                <span class="pet-tag">Декоративный</span>
+                                <span class="pet-tag">Нешумный</span>
+                            </div>
+                            <button class="btn btn-learn-more" data-pet="fish">Узнать больше</button>
+                        </div>
+                    </div>
+                    
+                    <div class="pet-card" data-category="small" data-pet="rabbit">
+                        <div class="pet-image">
+                            <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80" alt="Кролик">
+                        </div>
+                        <div class="pet-info">
+                            <h3>Кролики</h3>
+                            <p>Милые и общительные грызуны, отлично подходящие для семей с детьми старшего возраста.</p>
+                            <div class="pet-tags">
+                                <span class="pet-tag">Дружелюбный</span>
+                                <span class="pet-tag">Пушистый</span>
+                                <span class="pet-tag">Активный</span>
+                            </div>
+                            <button class="btn btn-learn-more" data-pet="rabbit">Узнать больше</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="process" id="process">
+            <div class="container">
+                <h2 class="section-title">Как это работает</h2>
+                
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Анкетирование</h3>
+                        <p>Заполните подробную анкету о вашем образе жизни и предпочтениях</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Подбор вариантов</h3>
+                        <p>Мы подберем 3-5 подходящих питомцев на основе ваших ответов</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Знакомство</h3>
+                        <p>Организуем встречу с понравившимися животными в комфортной обстановке</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Переезд домой</h3>
+                        <p>Поможем с адаптацией и предоставим все необходимые документы</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials" id="testimonials">
+            <div class="container">
+                <h2 class="section-title">Отзывы наших клиентов</h2>
+                
+                <div class="testimonials-slider">
+                    <div class="testimonial">
+                        <div class="testimonial-text">
+                            "PetHome помог нам найти идеальную собаку для нашей семьи. Учитывали все наши пожелания: наличие детей, небольшая квартира, активный образ жизни. Спасибо за профессионализм!"
+                        </div>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Анна" class="author-avatar">
+                            <div class="author-info">
+                                <h4>Анна и семья</h4>
+                                <p>Владелец лабрадора, 6 месяцев</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Готовы встретить своего нового друга?</h2>
+                <p>Начните свой путь к идеальному питомцу уже сегодня. Пройдите тест и получите персональные рекомендации.</p>
+                <a href="#" class="btn btn-accent" id="startSelection">Начать подбор</a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PetHome</h3>
+                    <p>Помогаем людям находить идеальных домашних питомцев с 2015 года. Более 5000 счастливых семей.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Питомцы</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-pet="dog">Собаки</a></li>
+                        <li><a href="#" data-pet="cat">Кошки</a></li>
+                        <li><a href="#" data-pet="hamster">Грызуны</a></li>
+                        <li><a href="#" data-pet="parrot">Птицы</a></li>
+                        <li><a href="#" data-pet="fish">Экзотические животные</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Помощь</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Частые вопросы</a></li>
+                        <li><a href="#">Консультация ветеринара</a></li>
+                        <li><a href="#">Дрессировка</a></li>
+                        <li><a href="#">Уход и содержание</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Покровка, 31</li>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@pethome.ru</li>
+                        <li><i class="fas fa-clock"></i> Пн-Пт: 9:00-20:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 PetHome. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const petsData = {
+            dog: {
+                title: "Собаки",
+                image: "https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1262&q=80",
+                description: "Собаки — верные компаньоны, которые на протяжении тысячелетий сопровождают человека. Эти социальные животные обладают высоким интеллектом, способностью к обучению и безграничной преданностью.",
+                characteristics: [
+                    { label: "Продолжительность жизни", value: "10-15 лет" },
+                    { label: "Размер", value: "От мини до крупного" },
+                    { label: "Активность", value: "Высокая" },
+                    { label: "Уход", value: "Средний" }
+                ],
+                content: [
+                    {
+                        title: "Особенности характера",
+                        text: "Собаки — стайные животные, которые рассматривают семью как свою стаю. Они стремятся к общению, нуждаются во внимании и четком руководстве. Разные породы имеют свои особенности характера: от энергичных терьеров до спокойных сенбернаров."
+                    },
+                    {
+                        title: "Уход и содержание",
+                        text: "Собакам необходимы регулярные прогулки (минимум 2-3 раза в день), сбалансированное питание, ветеринарное обслуживание и дрессировка. Важно обеспечить им достаточно физической и умственной нагрузки."
+                    },
+                    {
+                        title: "Идеальный хозяин",
+                        text: "Собака подойдет активным людям, семьям с детьми, тем, кто готов уделять время прогулкам, тренировкам и уходу. Важно учитывать размер собаки, уровень энергии и специфические потребности породы."
+                    },
+                    {
+                        title: "Преимущества",
+                        list: [
+                            "Безграничная преданность и любовь",
+                            "Отличные охранные качества",
+                            "Возможность активного совместного отдыха",
+                            "Положительное влияние на здоровье (прогулки)",
+                            "Социализация детей и развитие ответственности"
+                        ]
+                    }
+                ]
+            },
+            cat: {
+                title: "Кошки",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFz5fYgrepcP696Zm4ZtlldGLC6hEr83HUhDcUWJoyK2l-Rqp2YrkMskunDA_R5Hy-722xpQrOgG2-ZhAuOhuQ1aBRtwaf4jp3tfRNlNQKmg&s=10",
+                description: "Кошки — грациозные и независимые существа, которые ценят свою автономию, но при этом способны на глубокую привязанность. Эти хищники сохраняют свои природные инстинкты даже в домашних условиях.",
+                characteristics: [
+                    { label: "Продолжительность жизни", value: "12-18 лет" },
+                    { label: "Размер", value: "Средний" },
+                    { label: "Активность", value: "Умеренная" },
+                    { label: "Уход", value: "Низкий-средний" }
+                ],
+                content: [
+                    {
+                        title: "Особенности характера",
+                        text: "Кошки — территориальные животные, которые ценят личное пространство. Они независимы, но при этом могут быть очень ласковыми со своими хозяевами. Большинство кошек ведут сумеречный образ жизни, проявляя активность утром и вечером."
+                    },
+                    {
+                        title: "Уход и содержание",
+                        text: "Кошки нуждаются в чистом лотке, качественном питании, регулярной вакцинации и уходе за шерстью. Им также необходимы когтеточки, игрушки и возможность наблюдать за происходящим с высоты."
+                    },
+                    {
+                        title: "Идеальный хозяин",
+                        text: "Кошка подойдет людям, ценящим личное пространство, тем, кто работает вне дома, а также аллергикам (есть гипоаллергенные породы). Они идеальны для жизни в квартире."
+                    },
+                    {
+                        title: "Преимущества",
+                        list: [
+                            "Независимость и самодостаточность",
+                            "Тихое и чистоплотное поведение",
+                            "Лечебное мурлыканье (снижает стресс)",
+                            "Эффективная борьба с грызунами",
+                            "Минимальная потребность в выгуле"
+                        ]
+                    }
+                ]
+            },
+            hamster: {
+                title: "Хомяки",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDCJRWVpacigRTXzB5m4UhK_QqspDQUXDouk3OlRSxBMFp1jWcBVBMfTlI3_3Z59PIuUiCvdQAJZO2jsNvejz3eIpMI210DqxL2njkOqD3ag&s=10",
+                description: "Хомяки — маленькие ночные грызуны, известные своей активностью, забавным поведением и относительно простым уходом. Идеальный первый питомец для детей под наблюдением взрослых.",
+                characteristics: [
+                    { label: "Продолжительность жизни", value: "2-3 года" },
+                    { label: "Размер", value: "Маленький (5-15 см)" },
+                    { label: "Активность", value: "Ночная" },
+                    { label: "Уход", value: "Простой" }
+                ],
+                content: [
+                    {
+                        title: "Особенности характера",
+                        text: "Хомяки — одиночные территориальные животные, которых лучше содержать поодиночке. Они наиболее активны ночью, днем обычно спят. Любят рыть норы, бегать в колесе и запасать еду в защечных мешках."
+                    },
+                    {
+                        title: "Уход и содержание",
+                        text: "Хомяку необходим просторный клетка с глубоким слоем подстилки, колесо для бега, домик для укрытия и постоянный доступ к свежей воде. Кормить нужно специальным кормом для грызунов, овощами и иногда белковой пищей."
+                    },
+                    {
+                        title: "Идеальный хозяин",
+                        text: "Хомяк подойдет детям (от 7 лет под присмотром взрослых), начинающим владельцам, людям с ограниченным пространством. Важно учитывать их ночной образ жизни."
+                    },
+                    {
+                        title: "Преимущества",
+                        list: [
+                            "Компактный размер и простота ухода",
+                            "Низкие затраты на содержание",
+                            "Забавное и интересное поведение",
+                            "Не вызывают аллергию у большинства людей",
+                            "Идеальный первый питомец для ребенка"
+                        ]
+                    }
+                ]
+            },
+            parrot: {
+                title: "Попугаи",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfwcoqtOaMSfyDkY1yDeXZzKdaSU2EJ5rcXN_I6BNY9XqMQmvDlJFnnNQUcaEUs1Z05YbJaYuqlNnwP0fEvmC7_vQDD3NB56TRFW8duZbG7g&s=10",
+                description: "Попугаи — интеллектуальные и социальные птицы с ярким оперением и способностью к имитации звуков. Они требуют много внимания и правильного ухода, но становятся полноценными членами семьи.",
+                characteristics: [
+                    { label: "Продолжительность жизни", value: "15-80 лет" },
+                    { label: "Размер", value: "От маленького до крупного" },
+                    { label: "Активность", value: "Высокая" },
+                    { label: "Уход", value: "Сложный" }
+                ],
+                content: [
+                    {
+                        title: "Особенности характера",
+                        text: "Попугаи — стайные птицы, которые в природе живут большими группами. В неволе они воспринимают семью как свою стаю и нуждаются в постоянном общении. Многие виды способны к обучению, запоминают слова и звуки."
+                    },
+                    {
+                        title: "Уход и содержание",
+                        text: "Попугаю нужна просторная клетка, разнообразное питание (зерносмеси, фрукты, овощи), игрушки для умственной стимуляции и возможность летать вне клетки под присмотром. Важна стабильная температура и отсутствие сквозняков."
+                    },
+                    {
+                        title: "Идеальный хозяин",
+                        text: "Попугай подойдет людям, готовым уделять много времени общению с птицей, тем, кто ценит интеллектуальных питомцев. Не подходит тем, кто часто отсутствует дома или чувствителен к шуму."
+                    },
+                    {
+                        title: "Преимущества",
+                        list: [
+                            "Высокий интеллект и способность к обучению",
+                            "Яркая внешность и красивое оперение",
+                            "Долгая продолжительность жизни (у крупных видов)",
+                            "Эмоциональная отзывчивость и привязанность",
+                            "Возможность научить говорить и выполнять команды"
+                        ]
+                    }
+                ]
+            },
+            fish: {
+                title: "Аквариумные рыбки",
+                image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                description: "Аквариумные рыбки — спокойные и медитативные питомцы, наблюдение за которыми снижает стресс и нормализует давление. Аквариум становится живым украшением интерьера.",
+                characteristics: [
+                    { label: "Продолжительность жизни", value: "1-15 лет" },
+                    { label: "Размер", value: "От 2 до 30 см" },
+                    { label: "Активность", value: "Низкая" },
+                    { label: "Уход", value: "Средний-сложный" }
+                ],
+                content: [
+                    {
+                        title: "Особенности содержания",
+                        text: "Рыбки не требуют эмоционального взаимодействия, но нуждаются в стабильных условиях содержания. Важны качество воды, температура, фильтрация и аэрация. Разные виды имеют разные требования к параметрам воды и совместимости."
+                    },
+                    {
+                        title: "Уход и оборудование",
+                        text: "Для содержания рыбок необходим аквариум соответствующего объема, фильтр, обогреватель, освещение, система аэрации. Важен регулярный уход: подмена воды, чистка грунта, контроль параметров воды."
+                    },
+                    {
+                        title: "Идеальный хозяин",
+                        text: "Рыбки подойдут людям, которые ценят спокойствие и эстетику, тем, у кого аллергия на шерсть, а также тем, кто часто отсутствует дома (при наличии автоматических кормушек)."
+                    },
+                    {
+                        title: "Преимущества",
+                        list: [
+                            "Успокаивающий и медитативный эффект",
+                            "Не вызывают аллергию",
+                            "Не шумят и не пахнут при правильном уходе",
+                            "Широкий выбор видов и расцветок",
+                            "Аквариум как элемент декора интерьера"
+                        ]
+                    }
+                ]
+            },
+            rabbit: {
+                title: "Декоративные кролики",
+                image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80",
+                description: "Декоративные кролики — милые, общительные и умные животные, которые могут стать прекрасными компаньонами. При правильном уходе и социализации они проявляют индивидуальность и привязанность.",
+                characteristics: [
+                    { label: "Продолжительность жизни", value: "8-12 лет" },
+                    { label: "Размер", value: "Маленький-средний" },
+                    { label: "Активность", value: "Умеренная" },
+                    { label: "Уход", value: "Средний" }
+                ],
+                content: [
+                    {
+                        title: "Особенности характера",
+                        text: "Кролики — социальные животные, которые в природе живут группами. Они могут быть приучены к лотку, отзываться на имя и выполнять простые команды. Важно учитывать, что кролики — добыча в пищевой цепи, поэтому они могут быть пугливыми."
+                    },
+                    {
+                        title: "Уход и содержание",
+                        text: "Кролику нужна просторная клетка или вольер, постоянный доступ к сену, свежие овощи и вода. Обязательны прогулки вне клетки под присмотром. Важен уход за зубами (нуждаются в стачивании) и регулярная стрижка когтей."
+                    },
+                    {
+                        title: "Идеальный хозяин",
+                        text: "Кролик подойдет семьям с детьми старшего возраста, людям, готовым уделять время социализации питомца. Не подходит тем, кто ищет животное для постоянных тисканий — кролики этого не любят."
+                    },
+                    {
+                        title: "Преимущества",
+                        list: [
+                            "Милый и привлекательный внешний вид",
+                            "Возможность приучения к лотку",
+                            "Тихое поведение (не лают и не мяукают)",
+                            "Можно содержать в квартире без выгула",
+                            "Проявление индивидуальности и характера"
+                        ]
+                    }
+                ]
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const overlay = document.getElementById('pageOverlay');
+            const detailPage = document.getElementById('detailPage');
+            const pageContent = document.getElementById('pageContent');
+            const closeBtn = document.getElementById('closePage');
+            const errorPage = document.getElementById('errorPage');
+            const errorHomeBtn = document.getElementById('errorHomeBtn');
+            const errorBackBtn = document.getElementById('errorBackBtn');
+            
+            const learnMoreBtns = document.querySelectorAll('.btn-learn-more');
+            
+            const footerPetLinks = document.querySelectorAll('.footer-links a[data-pet]');
+            
+            function showErrorPage() {
+                errorPage.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function hideErrorPage() {
+                errorPage.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            function openPetPage(petType) {
+                const pet = petsData[petType];
+                if (!pet) {
+                    showErrorPage();
+                    return;
+                }
+                
+                let html = `
+                    <a href="#" class="btn btn-back" id="backBtn">
+                        <i class="fas fa-arrow-left"></i> Назад к каталогу
+                    </a>
+                    
+                    <div class="pet-detail-header">
+                        <div class="pet-detail-image">
+                            <img src="${pet.image}" alt="${pet.title}">
+                        </div>
+                        <div class="pet-detail-title">
+                            <h2>${pet.title}</h2>
+                            <p>${pet.description}</p>
+                            <div class="pet-detail-meta">
+                                ${pet.characteristics.map(char => `
+                                    <div class="pet-meta-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>${char.label}: <strong>${char.value}</strong></span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pet-detail-content">
+                `;
+                
+                pet.content.forEach(section => {
+                    html += `
+                        <div class="detail-section">
+                            <h3>${section.title}</h3>
+                    `;
+                    
+                    if (section.text) {
+                        html += `<p>${section.text}</p>`;
+                    }
+                    
+                    if (section.list) {
+                        html += `
+                            <ul class="detail-list">
+                                ${section.list.map(item => `<li>${item}</li>`).join('')}
+                            </ul>
+                        `;
+                    }
+                    
+                    html += `</div>`;
+                });
+                
+                html += `
+                    </div>
+                    <div class="detail-section">
+                        <h3>Основные характеристики</h3>
+                        <div class="characteristics-grid">
+                            ${pet.characteristics.map(char => `
+                                <div class="characteristic-item">
+                                    <div class="value">${char.value}</div>
+                                    <div class="label">${char.label}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="cta-buttons">
+                        <button class="btn btn-accent" id="consultBtn">
+                            <i class="fas fa-comment-medical"></i> Получить консультацию
+                        </button>
+                        <button class="btn" id="findPetBtn">
+                            <i class="fas fa-search"></i> Найти подходящего питомца
+                        </button>
+                    </div>
+                `;
+                
+                pageContent.innerHTML = html;
+                
+                overlay.classList.add('active');
+                detailPage.classList.add('active');
+                
+                document.body.style.overflow = 'hidden';
+                
+                document.getElementById('backBtn').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    closePetPage();
+                });
+                
+                document.getElementById('consultBtn').addEventListener('click', function() {
+                    alert(`Запрос на консультацию по ${pet.title.toLowerCase()} отправлен. Наш специалист свяжется с вами в течение 24 часов.`);
+                });
+                
+                document.getElementById('findPetBtn').addEventListener('click', function() {
+                    alert(`Начинаем поиск ${pet.title.toLowerCase()} для вас! Проверяем наличие подходящих питомцев...`);
+                });
+            }
+            
+            function closePetPage() {
+                overlay.classList.remove('active');
+                detailPage.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            learnMoreBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const petType = this.getAttribute('data-pet');
+                    openPetPage(petType);
+                });
+            });
+            
+            footerPetLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const petType = this.getAttribute('data-pet');
+                    openPetPage(petType);
+                });
+            });
+            
+            errorHomeBtn.addEventListener('click', function() {
+                hideErrorPage();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            errorBackBtn.addEventListener('click', function() {
+                hideErrorPage();
+                history.back();
+            });
+            
+            const brokenLinks = document.querySelectorAll('a[href="#"]:not([data-pet]):not([id])');
+            brokenLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showErrorPage();
+                });
+            });
+            
+            overlay.addEventListener('click', closePetPage);
+            closeBtn.addEventListener('click', closePetPage);
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (detailPage.classList.contains('active')) {
+                        closePetPage();
+                    }
+                    if (errorPage.classList.contains('active')) {
+                        hideErrorPage();
+                    }
+                }
+            });
+            
+            detailPage.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            const userNav = document.querySelector('.user-nav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                userNav.style.display = userNav.style.display === 'flex' ? 'none' : 'flex';
+                
+                if (navLinks.style.display === 'flex') {
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '100%';
+                    navLinks.style.left = '0';
+                    navLinks.style.width = '100%';
+                    navLinks.style.backgroundColor = 'var(--primary-color)';
+                    navLinks.style.padding = '20px';
+                    navLinks.style.gap = '15px';
+                    
+                    userNav.style.position = 'absolute';
+                    userNav.style.top = 'calc(100% + 150px)';
+                    userNav.style.left = '0';
+                    userNav.style.width = '100%';
+                    userNav.style.justifyContent = 'center';
+                    userNav.style.backgroundColor = 'var(--primary-color)';
+                    userNav.style.padding = '20px';
+                }
+            });
+            
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const petCards = document.querySelectorAll('.pet-card');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    petCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId.startsWith('#')) {
+                        e.preventDefault();
+                        
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                            
+                            if (window.innerWidth <= 992) {
+                                navLinks.style.display = 'none';
+                                userNav.style.display = 'none';
+                            }
+                        }
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.user-icon').forEach(icon => {
+                icon.addEventListener('click', function() {
+                    const title = this.getAttribute('title');
+                    alert(`Профиль пользователя: ${title}`);
+                });
+            });
+            
+            document.getElementById('startSelection').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Начинаем подбор идеального питомца для вас! Пожалуйста, ответьте на несколько вопросов...');
+            });
+            
+            const testimonials = [
+                {
+                    text: "PetHome помог нам найти идеальную собаку для нашей семьи. Учитывали все наши пожелания: наличие детей, небольшая квартира, активный образ жизни. Спасибо за профессионализм!",
+                    name: "Анна и семья",
+                    pet: "Владелец лабрадора, 6 месяцев",
+                    avatar: "https://randomuser.me/api/portraits/women/65.jpg"
+                },
+                {
+                    text: "Я очень хотела кошку, но не была уверена, что справлюсь. Консультанты PetHome подробно рассказали об уходе, помогли выбрать спокойную кошку из приюта. Теперь у меня лучший друг!",
+                    name: "Мария",
+                    pet: "Владелица кошки, 1 год",
+                    avatar: "https://randomuser.me/api/portraits/women/44.jpg"
+                },
+                {
+                    text: "Подарили детям хомяка на день рождения. Сотрудники PetHome подробно объяснили детям как правильно ухаживать за питомцем. Теперь у детей есть ответственность и новый друг.",
+                    name: "Семья Ивановых",
+                    pet: "Владельцы хомяка, 3 месяца",
+                    avatar: "https://randomuser.me/api/portraits/men/32.jpg"
+                }
+            ];
+            
+            let currentTestimonial = 0;
+            const testimonialElement = document.querySelector('.testimonial');
+            const testimonialText = testimonialElement.querySelector('.testimonial-text');
+            const authorAvatar = testimonialElement.querySelector('.author-avatar');
+            const authorName = testimonialElement.querySelector('.author-info h4');
+            const authorPet = testimonialElement.querySelector('.author-info p');
+            
+            function changeTestimonial() {
+                const testimonial = testimonials[currentTestimonial];
+                testimonialText.textContent = testimonial.text;
+                authorAvatar.src = testimonial.avatar;
+                authorName.textContent = testimonial.name;
+                authorPet.textContent = testimonial.pet;
+                
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            }
+            
+            setInterval(changeTestimonial, 5000);
+        });
+    </script>
+</body>
+</html>
